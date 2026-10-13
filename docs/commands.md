@@ -82,6 +82,20 @@ drive-agent host packages list --category core      # List packages in category
 drive-agent host packages install git gh jq         # Install specific packages
 drive-agent host packages install --category core --yes
 drive-agent host packages install --dry-run         # Preview installs
+drive-agent host cleanup                            # Interactive host/external cache cleanup
+drive-agent host cleanup scan                       # Estimate reclaimable cache/temp space
+drive-agent host cleanup apply                      # Delete with confirmation
+drive-agent host cleanup --yes                      # Non-interactive default cleanup
+drive-agent host cleanup --scope host --yes         # Clean host-drive cache targets only
+drive-agent host cleanup --scope external --yes     # Clean external-drive cache targets only
+drive-agent host cleanup deep-analysis              # Find leftovers from previously installed apps
+drive-agent host cleanup targets                    # List customizable cleanup target IDs
+drive-agent host optimize scan                      # Show safe macOS optimization plan
+drive-agent host optimize scan --category storage   # Limit plan to one category
+drive-agent host optimize interactive               # Select optimization actions
+drive-agent host optimize apply --yes               # Apply default selected actions
+drive-agent host optimize apply --include reduce-ui-motion-transparency --yes
+drive-agent host optimize targets                   # List optimization action IDs
 ```
 
 Less-interactive profile setup:
@@ -98,6 +112,14 @@ drive-agent host setup \
 With `--cache-mode external-drive` and `--docker-mode bind-mounts`, setup
 creates the requested drive directories, applies npm/pnpm cache config, and
 persists Homebrew/Bun/container exports in the `drive-agent storage` shell block.
+
+Host cleanup only deletes known cache, log, or temporary-storage directories
+generated from Drive Agent's target catalog. Customize the run with
+`--include <id>`, `--exclude <id>`,
+`--category cache,temp,app-cache,browser-cache,build-cache,log`, and
+`--scope host|external|all`. Interactive mode shows the estimated reclaimable
+size for each option before you select it; non-interactive `--yes` prints the
+amount actually freed.
 
 ## drive-agent git
 

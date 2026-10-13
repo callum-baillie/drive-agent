@@ -22,6 +22,15 @@ Drive Agent is designed with safety as the top priority. No destructive operatio
 - **Rejects suspicious paths** — paths containing `..` are refused
 - Requires confirmation before deletion unless `--yes`
 
+## Host Cleanup Safety
+
+- **Uses a fixed target catalog** — `host cleanup` only deletes known cache, browser-cache, build-cache, app-cache, log, or temporary directories; it does not accept arbitrary paths
+- Interactive cleanup shows the estimated reclaimable size for each option before selection
+- Non-interactive cleanup requires explicit `--yes` and prints the amount actually freed
+- `--scope host|external|all` limits deletion to the current user's home/temp roots, Drive Agent's external-drive cache roots, or both
+- `deep-analysis` only broadens discovery to known cache/log locations for apps that are not currently installed and constrained Apple cache/log roots with orphaned bundle-ID directories; it does not add arbitrary filesystem search
+- Symlinked targets, cleanup roots themselves, and paths outside allowed roots are skipped/refused
+
 ## Git Safety
 
 - **`git push-all` is not implemented** — too dangerous for automatic use

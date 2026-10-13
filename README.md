@@ -189,6 +189,13 @@ rm /tmp/DriveAgentTest.dmg
 | `drive-agent host doctor` | Check host tools |
 | `drive-agent host packages list` | List available packages |
 | `drive-agent host packages install <pkg...>` | Install packages |
+| `drive-agent host cleanup` | Interactive host/external cache cleanup |
+| `drive-agent host cleanup scan` | Estimate reclaimable cache/temp space |
+| `drive-agent host cleanup --yes` | Non-interactive default cache cleanup |
+| `drive-agent host cleanup deep-analysis` | Find leftovers from previously installed apps |
+| `drive-agent host optimize scan` | Show safe macOS optimization plan |
+| `drive-agent host optimize interactive` | Select optimization actions |
+| `drive-agent host optimize apply --yes` | Apply default selected optimizations |
 
 ### Git Utilities
 | Command | Description |
