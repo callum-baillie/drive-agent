@@ -24,6 +24,8 @@ func NewCmd() *cobra.Command {
 	cmd.AddCommand(newSetupCmd())
 	cmd.AddCommand(newDoctorCmd())
 	cmd.AddCommand(newPackagesCmd())
+	cmd.AddCommand(newCleanupCmd())
+	cmd.AddCommand(newOptimizeCmd())
 	return cmd
 }
 

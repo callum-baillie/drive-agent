@@ -70,6 +70,43 @@ drive-agent host setup \
 
 Use `--force` only when you intentionally want Drive Agent to attempt an install even though a catalog check says the package or app is already present. For Homebrew casks, manually installed app bundles may still require manual cleanup or review before Homebrew can adopt or reinstall the cask.
 
+## Host Cleanup
+
+Host cleanup removes known safe cache and temporary-storage directories from the
+current Mac and, when a managed drive is available, Drive Agent's external cache
+roots.
+
+The catalog includes package-manager caches, browser caches, Ghostty caches/logs,
+common developer app caches/logs, and selected CLI tool caches discovered from
+installed apps and package managers.
+
+```bash
+drive-agent host cleanup --path /Volumes/ExternalSSD
+drive-agent host cleanup scan --scope all
+drive-agent host cleanup --yes --scope host
+drive-agent host cleanup --yes --scope external --path /Volumes/ExternalSSD
+drive-agent host cleanup deep-analysis
+```
+
+By default, `host cleanup` runs interactively and shows the reclaimable size for
+each option before asking whether to include it. Use `--yes` for non-interactive
+cleanup; the command prints the amount actually freed after deletion.
+
+Customization flags:
+
+- `--scope host|external|all` limits cleanup to the host drive, external drive,
+  or both.
+- `--category cache,temp,app-cache,browser-cache,build-cache,log` filters target
+  classes.
+- `--include <id>` adds known target IDs such as `maven-repository-cache`.
+- `--exclude <id>` removes target IDs from a run.
+- `host cleanup targets` lists the known target catalog.
+
+`host cleanup deep-analysis` scans the same safe target catalog without requiring
+the matching app or command to be installed. It also checks constrained Apple
+cache/log roots for bundle-ID directories that no longer match an installed app.
+This catches cache directories left behind by apps that were removed earlier.
+
 ## Generating A Host Profile
 
 To turn an existing Mac into a reusable profile:
